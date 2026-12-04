@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>-thought2 (confrontation)</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 40px 100px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        /* Cada fila mantiene el orden vertical sin que los bloques se encimen */
+        .fila-dialogo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 85px;
+        }
+
+        .columna-personaje {
+            width: 43%;
+            box-sizing: border-box;
+        }
+
+        .columna-derecha {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .cara-video {
+            width: 140px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Tamaño ligeramente mayor para las caras de -six */
+        .cara-video-neg {
+            width: 200px;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        .texto-dialogo {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.55;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        /* Texto final al pie de la página */
+        .pie-occurrence {
+            margin-top: 60px;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">No... I can't fall on your trick!</p>
+        </div>
+    </div>
+
+    <!-- 2. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">You're the one who doesn't matter! This part of me... I hate you!</p>
+        </div>
+    </div>
+
+    <!-- 3. SIX (scared.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="scared.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Stop... mocking me...</p>
+        </div>
+    </div>
+
+    <!-- 4. -SIX (-mock.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video-neg" autoplay loop muted playsinline>
+                <source src="-mock.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">_memory_7...</p>
+        </div>
+    </div>
+
+    <!-- 5. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Don't laugh at my face like that! You're no one to mention her! She's better than you!</p>
+        </div>
+    </div>
+
+    <!-- 6. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">She's better than us... So if you laugh at her... You laugh at me!</p>
+        </div>
+    </div>
+
+    <!-- 7. -SIX (-selfhate.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video-neg" autoplay loop muted playsinline>
+                <source src="-selfhate.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">_does_she_care_as_much_for_you?</p>
+        </div>
+    </div>
+
+    <!-- 8. SIX (sad.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="sad.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">No... but...</p>
+        </div>
+    </div>
+
+    <!-- 9. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I don't care! You really are the problem here!</p>
+        </div>
+    </div>
+
+    <!-- 10. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">You're keeping myself from approaching her! You always do!</p>
+        </div>
+    </div>
+
+    <!-- 11. -SIX (-selfhate.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video-neg" autoplay loop muted playsinline>
+                <source src="-selfhate.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">_that's_funny_aren't_you_the_one_in_anguish_every_day_because_of_her?</p>
+        </div>
+    </div>
+
+    <!-- 12. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It's not her fault! It's... It's mine but..</p>
+        </div>
+    </div>
+
+    <!-- 13. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">You're still the one who hates me!</p>
+        </div>
+    </div>
+
+    <!-- 14. -SIX (-selfhate.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video-neg" autoplay loop muted playsinline>
+                <source src="-selfhate.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">_maybe_i_hate_you_for_a_reason</p>
+        </div>
+    </div>
+
+    <!-- 15. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I don't care!</p>
+        </div>
+    </div>
+
+    <!-- 16. SIX (sad.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="sad.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I can't keep letting you get away with this! Stop, mocking me!</p>
+        </div>
+    </div>
+
+    <!-- 17. SIX (sad.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="sad.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Just... Go away... Did it work yet...?</p>
+        </div>
+    </div>
+
+    <p class="pie-occurrence">occurrence_</p>
+</body>
+</html>

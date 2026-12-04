@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>April 5th 2024</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative; /* Necesario para ubicar elementos absolutos al final de la página */
+            min-height: 300vh;
+            margin: 0;
+            padding: 30px 40px 180px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 50px;
+        }
+
+        /* Cada fila contiene un intercambio entre los dos personajes sin chocar */
+        .fila-dialogo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 90px; /* Separación vertical entre cada repetición */
+        }
+
+        .columna-personaje {
+            width: 42%; /* Evita que el texto de la izquierda y el de la derecha se crucen */
+            box-sizing: border-box;
+        }
+
+        .columna-derecha {
+            text-align: right; /* Alinea el bloque de Mindful hacia la derecha */
+        }
+
+        .cara-video {
+            width: 140px; /* Ajusta el tamaño de las caras si lo deseas */
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .texto-dialogo {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        /* Esfera de pensamiento negativo en la esquina inferior derecha */
+        .esfera-negativa {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 140px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .esfera-negativa:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <h1>April 5th, 2024. First contact</h1>
+
+    <!-- REPETICIÓN 1 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Dear mind, I don't feel so good.</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I don't know what is this either.</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 2 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It makes us feel so happy, yet so weird. I don't trust it.</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Perhaps... I know the answer?</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 3 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">What could it be?</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It seems... You have a new feeling. Something unknown.</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 4 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">So... What are you referring to?</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">There's a... Thought that doesn't stop repeating itself, a memory, better said.
+            </p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 5 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="scared.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Is it about that person? I... I swear I know nothing about this, I...</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It's okay, everyone goes through this. Don't panic.</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 6 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="scared.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">No way, I can't just let the memory roam around. Or else..</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It's already too late. Just, appreciate this, okay?
+            </p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 7-->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Appreciate it?! Like I even have the value to feel something!</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="scared_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Don't say that... Or else...</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 8 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Or else what?! Im mad at myself! How could I have let this happen?!</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="memory_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">...</p>
+        </div>
+    </div>
+
+    <!-- REPETICIÓN 9 -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="sad.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">How could I...</p>
+        </div>
+    </div>
+
+    <!-- Sonido para el primer clic -->
+    <audio id="sonido-negativo" preload="auto">
+        <source src="Sound effect_6.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ESFERA DE PENSAMIENTO NEGATIVO -->
+    <video
+        class="esfera-negativa"
+        autoplay
+        loop
+        muted
+        playsinline
+        onclick="interactuarNegativa(this, 'negativity_1.html')"
+    >
+        <source src="negative_thought.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        function interactuarNegativa(elementoVideo, paginaDestino) {
+            var audio = document.getElementById('sonido-negativo');
+
+            if (!elementoVideo.dataset.clickeado) {
+                // --- PRIMER CLIC: reproduce el sonido ---
+                elementoVideo.dataset.clickeado = "true";
+                elementoVideo.style.filter = "brightness(1.6)";
+                audio.currentTime = 0;
+
+                var promesaAudio = audio.play();
+                if (promesaAudio !== undefined) {
+                    promesaAudio.catch(function(error) {
+                        console.log("No se pudo reproducir el audio:", error);
+                    });
+                }
+            } else {
+                // --- SEGUNDO CLIC: lleva a negativity_1.html ---
+                window.location.href = paginaDestino;
+            }
+        }
+    </script>
+</body>
+</html>

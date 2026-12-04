@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>negativity_1</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 500vh;
+            margin: 0;
+            padding: 30px 40px 100px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ececec;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        .imagen-sprout {
+            display: block;
+            width: min(75vw, 520px); /* Tamaño grande y adaptable al ancho de la pantalla */
+            height: auto;
+            margin: 10px auto 0 auto; /* Centrada en la parte superior */
+            cursor: pointer;
+            transition: filter 0.6s ease;
+        }
+
+        /* Clase que se activa al tocar la imagen para invertir colores */
+        .colores-invertidos {
+            filter: invert(1);
+            cursor: default;
+        }
+
+        .parrafos-finales {
+            max-width: 680px;
+            margin: 380vh auto 0 auto; /* Empuja el bloque hacia abajo dentro de los 500vh y lo centra */
+            text-align: center;
+        }
+
+        .parrafos-finales p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #ececec;
+            margin: 0 0 18px 0;
+        }
+    </style>
+</head>
+<body>
+    <img
+        id="sprout-img"
+        class="imagen-sprout"
+        src="sprout.jpg"
+        alt="sprout"
+        onclick="activarSprout(this)"
+    >
+
+    <div class="parrafos-finales">
+        <p>There's nothing left.</p>
+        <p>Why would you help the -sprout grow?</p>
+        <p>Do you really hate your own being this much?</p>
+    </div>
+
+    <audio id="lullaby-audio" preload="auto">
+        <source src="Six's Lullaby.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var reproduciendo = false;
+
+        function activarSprout(elementoImg) {
+            // Si ya se activó o está sonando, ignoramos nuevos toques
+            if (reproduciendo || elementoImg.dataset.activada === "true") {
+                return;
+            }
+
+            reproduciendo = true;
+            elementoImg.dataset.activada = "true";
+
+            // Cambia el título de la pestaña como pista para la siguiente página
+            document.title = "key_6= thoughtweb_6";
+
+            var audio = document.getElementById('lullaby-audio');
+            audio.currentTime = 0;
+
+            var promesaAudio = audio.play();
+            if (promesaAudio !== undefined) {
+                promesaAudio.catch(function(error) {
+                    console.log("No se pudo reproducir Six's Lullaby.mp3:", error);
+                });
+            }
+
+            // Invierte los colores de la imagen al tocarla
+            elementoImg.classList.add('colores-invertidos');
+
+            // Cuando termine la canción, liberamos el estado de reproducción activa
+            audio.onended = function() {
+                reproduciendo = false;
+            };
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Who</title>
+    <style>
+        html, body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 50px 40px 100px 40px;
+
+            background-image: url("fondo2.png");
+            background-repeat: repeat;
+            background-size: auto;
+            background-position: top left;
+            background-color: #000000;
+
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        .contenedor-texto {
+            max-width: 720px;
+            margin-left: 0;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        @keyframes parpadeoSeco {
+            0%   { opacity: 1; }
+            49%  { opacity: 1; }
+            50%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .elemento-parpadeante {
+            animation: parpadeoSeco 0.45s steps(1, end) infinite;
+        }
+
+        .contenedor-texto p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 28px;
+        }
+
+        .contenedor-trapped {
+            width: 100%;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .imagen-trapped {
+            display: inline-block;
+            width: min(75vw, 420px);
+            height: auto;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-texto">
+        <div class="elemento-parpadeante">
+            <p>What is this?</p>
+            <p>Is this a way of expressing myself?</p>
+            <p>Something so embarrasing, I can't speak about face to face?</p>
+            <p>_maybe_i_should_have_died</p>
+            <p>_maybe_all_of_this_is_my_fault!</p>
+            <p>_speak!_now!_i_know_you_are_better_than_this!</p>
+            <p>_no!_and_i'll_never_be_good!</p>
+            <p>_this_guilt_when_will_it_go_away?</p>
+            <p>_but_what_did_i_do_to_feel_guilty?</p>
+            <p>_i_don't_know!</p>
+            <p>_my_misery_could_never_end!</p>
+            <p>_she_this_her_that_don't_i_have_anything_better_to_think_about?</p>
+            <p>_poor_me!</p>
+            <p>_will_i_really_be_able_to_grow_wings_before_it_wins_over_me?</p>
+            <p>_im_so_much_slower!</p>
+            <p>_it_will_kill_me!</p>
+            <p>_get_out_of_me_guilt!</p>
+            <p>_stop_tormenting_me!</p>
+            <p>_why_can't_i_feel_valuable?!</p>
+            <p>_why_am_i_like_this?!</p>
+            <p>TELL ME, TELL ME SIX!</p>
+            <p>MAYBE I REALLY JUST LIKE SUFFERING!</p>
+            <p>_that's_it_im_always_making_myself_suffer</p>
+            <p>_all_my_pain_is_my_fault</p>
+            <p>_that's_really_it</p>
+            <p>_i_just_want_to_be_free_for_once_in_my_life</p>
+            <p>_tell_me_six_will_we_make_it?</p>
+            <p>...</p>
+            <p>...</p>
+            <p>......</p>
+            <p>will i grow wings, trapped in the hell i made?</p>
+
+        </div>
+    </div>
+
+    <div class="contenedor-trapped">
+        <img
+            src="trapped.png"
+            alt="trapped"
+            class="imagen-trapped elemento-parpadeante"
+            onclick="irAForGiveMe()"
+        >
+    </div>
+
+    <!-- Ambiente de fondo en bucle a volumen 0.45 -->
+    <audio id="musica-wrath" autoplay loop preload="auto">
+        <source src="wrath.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var musicaWrath = document.getElementById('musica-wrath');
+        musicaWrath.volume = 0.45;
+
+        function iniciarWrathSiBloqueado() {
+            musicaWrath.volume = 0.45;
+            if (musicaWrath && musicaWrath.paused) {
+                var promesa = musicaWrath.play();
+                if (promesa !== undefined) {
+                    promesa.catch(function() {});
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', iniciarWrathSiBloqueado);
+        document.addEventListener('click', iniciarWrathSiBloqueado, { once: true });
+
+        // Rotación del título: 1s "Who" -> 1s "Am" -> 1s "I?" -> 3s "truth"
+        var pasosTitulo = [
+            { texto: "Who", duracion: 1000 },
+            { texto: "Am", duracion: 1000 },
+            { texto: "I?", duracion: 1000 },
+            { texto: "truth", duracion: 3000 }
+        ];
+        var indiceTitulo = 0;
+
+        function actualizarTitulo() {
+            var pasoActual = pasosTitulo[indiceTitulo];
+            document.title = pasoActual.texto;
+            indiceTitulo = (indiceTitulo + 1) % pasosTitulo.length;
+            setTimeout(actualizarTitulo, pasoActual.duracion);
+        }
+
+        actualizarTitulo();
+
+        function irAForGiveMe() {
+            var destino = "forgiveme.html";
+            fetch(destino, { method: "HEAD" })
+                .then(function(respuesta) {
+                    if (respuesta.ok) {
+                        window.location.href = destino;
+                    } else {
+                        window.location.href = destino + ".html";
+                    }
+                })
+                .catch(function() {
+                    window.location.href = destino;
+                });
+        }
+    </script>
+</body>
+</html>

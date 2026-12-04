@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>blank space</title>
+    <style>
+        html, body {
+            min-height: 550vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            background-image: url("fondo.png");
+            background-repeat: repeat;
+            background-size: auto;
+            background-position: top left;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        .bloque-titulo {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .entrada-llave {
+            display: block;
+            margin-top: 14px;
+            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+            border: 1px solid #ececec;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+            font-size: 15px;
+            outline: none;
+            width: 240px;
+            box-sizing: border-box;
+        }
+
+        .entrada-llave::placeholder {
+            color: #b5b5b5;
+        }
+
+        .esfera-pensamiento {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 140px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .esfera-pensamiento:hover {
+            transform: scale(1.08);
+        }
+
+        /* Pantalla negra instantánea durante la transición de 6 segundos */
+        .pantalla-negra-transicion {
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .pantalla-negra-activa {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body>
+    <div class="bloque-titulo">
+        <h1>blank space</h1>
+        <input
+            type="text"
+            id="campo-key-6"
+            class="entrada-llave"
+            placeholder="insert"
+            autocomplete="off"
+            onkeydown="comprobarLlave(event, this)"
+        >
+    </div>
+
+    <audio id="sonido-pensamiento" preload="auto">
+        <source src="Sound effect_6.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="sonido-enter-thoughtweb" preload="auto">
+        <source src="enterthoughtweb.mp3" type="audio/mpeg">
+    </audio>
+
+    <video
+        class="esfera-pensamiento"
+        autoplay
+        loop
+        muted
+        playsinline
+        onclick="interactuarPensamiento(this, 'Thought1.html')"
+    >
+        <source src="thought.mp4" type="video/mp4">
+    </video>
+
+    <div id="velo-negro" class="pantalla-negra-transicion"></div>
+
+    <script>
+        var transicionEnCurso = false;
+
+        function comprobarLlave(evento, inputElemento) {
+            if (evento.key === "Enter" && !transicionEnCurso) {
+                var valorIngresado = inputElemento.value.trim();
+
+                if (valorIngresado === "thoughtweb_6") {
+                    transicionEnCurso = true;
+                    inputElemento.disabled = true;
+
+                    var velo = document.getElementById("velo-negro");
+                    var audio = document.getElementById("sonido-enter-thoughtweb");
+
+                    velo.classList.add("pantalla-negra-activa");
+                    audio.currentTime = 0;
+
+                    var promesaAudio = audio.play();
+                    if (promesaAudio !== undefined) {
+                        promesaAudio.catch(function(error) {
+                            console.log("No se pudo reproducir enterthoughtweb.mp3:", error);
+                        });
+                    }
+
+                    setTimeout(function() {
+                        window.location.href = "thoughtweb_6.html";
+                    }, 6000);
+                } else {
+                    inputElemento.value = "";
+                }
+            }
+        }
+
+        function interactuarPensamiento(elementoVideo, paginaDestino) {
+            var audio = document.getElementById('sonido-pensamiento');
+
+            if (!elementoVideo.dataset.clickeado) {
+                elementoVideo.dataset.clickeado = "true";
+                elementoVideo.style.filter = "brightness(1.6)";
+                audio.currentTime = 0;
+
+                var promesaAudio = audio.play();
+                if (promesaAudio !== undefined) {
+                    promesaAudio.catch(function(error) {
+                        console.log("No se pudo reproducir el audio:", error);
+                    });
+                }
+            } else {
+                window.location.href = paginaDestino;
+            }
+        }
+    </script>
+</body>
+</html>

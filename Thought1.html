@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Thought 1</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative; /* Necesario para ubicar elementos absolutos dentro de todo el body */
+            min-height: 550vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+
+            background-color: #000000; /* Solo fondo negro, sin imagen */
+            color: #ececec;
+            font-family: Arial, sans-serif;
+            font-weight: 300; /* Trazo delgado */
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Espacio amplio entre el grupo de párrafos inicial y el párrafo final */
+        .separacion-final {
+            margin-top: 380vh;
+        }
+
+        /* Video de pensamiento ubicado abajo a la derecha de la página */
+        .esfera-pensamiento {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 140px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .esfera-pensamiento:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <h1>title_6</h1>
+
+    <p>He's drowning.</p>
+    <p>He's drowning.</p>
+    <p>He's drowning.</p>
+    <p>He's scared.</p>
+    <p>He's scared.</p>
+    <p>He's scared.</p>
+
+    <p class="separacion-final">Would you also fear the fate right infront of you?</p>
+
+    <!-- Sonido para el primer clic -->
+    <audio id="sonido-pensamiento" preload="auto">
+        <source src="Sound effect_6.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Primer clic reproduce sonido, segundo clic lleva a memory1.html -->
+    <video
+        class="esfera-pensamiento"
+        autoplay
+        loop
+        muted
+        playsinline
+        onclick="interactuarPensamiento(this, 'memory1.html')"
+    >
+        <source src="thought.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        function interactuarPensamiento(elementoVideo, paginaDestino) {
+            var audio = document.getElementById('sonido-pensamiento');
+
+            if (!elementoVideo.dataset.clickeado) {
+                // --- PRIMER CLIC: reproduce el sonido ---
+                elementoVideo.dataset.clickeado = "true";
+                elementoVideo.style.filter = "brightness(1.6)";
+                audio.currentTime = 0;
+
+                var promesaAudio = audio.play();
+                if (promesaAudio !== undefined) {
+                    promesaAudio.catch(function(error) {
+                        console.log("No se pudo reproducir el audio:", error);
+                    });
+                }
+            } else {
+                // --- SEGUNDO CLIC: lleva a memory1.html ---
+                window.location.href = paginaDestino;
+            }
+        }
+    </script>
+</body>
+</html>

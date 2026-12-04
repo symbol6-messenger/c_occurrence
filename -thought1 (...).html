@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>-thought1 (...)</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 40px 100px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        /* Cada fila mantiene el orden vertical sin que los bloques se encimen */
+        .fila-dialogo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 85px;
+        }
+
+        .columna-personaje {
+            width: 43%;
+            box-sizing: border-box;
+        }
+
+        .columna-derecha {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .cara-video {
+            width: 140px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Tamaño ampliado para la aparición de -six.mp4 */
+        .cara-video-grande {
+            width: 240px;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        .texto-dialogo {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.55;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        /* Texto final al pie de la página */
+        .pie-c {
+            margin-top: 60px;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. SIX (talk.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I just, I just need to confess.</p>
+        </div>
+    </div>
+
+    <!-- 2. SIX (sad.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="sad.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">But, am I enough for you...?</p>
+        </div>
+    </div>
+
+    <!-- 3. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">No! I'll never have a real value right?!</p>
+        </div>
+    </div>
+
+    <!-- 4. SIX (angry.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="angry.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I wont be enough for you!</p>
+        </div>
+    </div>
+
+    <!-- 5. SIX (scared.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="scared.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I don't matter, right? Mind...?</p>
+        </div>
+    </div>
+
+    <!-- 6. APARECE LA CARA AL LADO DERECHO (-six.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video-grande" autoplay loop muted playsinline>
+                <source src="-six.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo"></p>
+        </div>
+    </div>
+
+    <p class="pie-c">c_</p>
+</body>
+</html>

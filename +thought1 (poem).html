@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>+thought1 (poem)</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 40px 120px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        /* Párrafos normales en la parte superior */
+        .parrafos-intro {
+            max-width: 720px;
+            margin: 0 auto 120px auto;
+        }
+
+        .parrafos-intro p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.65;
+            color: #ffffff;
+            margin: 0 0 20px 0;
+        }
+
+        /* Contenedor que ubica el poema y la imagen lado a lado */
+        .escena-poema {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1120px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        /* Sección del poema ordenada como verso y estrofas */
+        .poema {
+            flex: 1 1 360px;
+            max-width: 620px;
+            margin: 0;
+        }
+
+        .estrofa {
+            margin: 0 0 36px 0;
+        }
+
+        .estrofa p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        /* Imagen al lado del poema (sin animación en :hover) */
+        .imagen-idealizacion {
+            flex: 0 0 auto;
+            width: min(90vw, 520px);
+            height: auto;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- PÁRRAFOS NORMALES ARRIBA -->
+    <div class="parrafos-intro">
+        <p>memory</p>
+        <p>I've always wondered what is this called, why can't I move in front of you? Why can't I act normal in front of you? It's a curse, I just wish I wasn't like this. So I say.</p>
+    </div>
+
+    <!-- POEMA E IMAGEN LADO A LADO -->
+    <div class="escena-poema">
+        <div class="poema">
+            <div class="estrofa">
+                <p>It hurts having to act like this</p>
+                <p>It hurts having to hide</p>
+                <p>It hurts not being able to talk</p>
+                <p>It hurts not being able to walk</p>
+            </div>
+
+            <div class="estrofa">
+                <p>To see</p>
+                <p>To touch</p>
+                <p>To feel</p>
+                <p>To hear</p>
+                <p>In front of you</p>
+            </div>
+
+            <div class="estrofa">
+                <p>Altar of Heaven..</p>
+                <p>Who am I to be?</p>
+                <p>Altar of Heaven..</p>
+                <p>Who am I to feel real in your sight?</p>
+                <p>Altar of Heaven..</p>
+                <p>Who am I to look your way?</p>
+                <p>Altar of Heaven..</p>
+                <p>Who am I to be near you?</p>
+                <p>Oh, Altar of Heaven.......</p>
+                <p>Will you give me the right to love you?</p>
+            </div>
+        </div>
+
+        <img
+            id="img-idealizacion"
+            src="idealization.png"
+            alt="idealization"
+            class="imagen-idealizacion"
+            onclick="activarIdealizacion()"
+        >
+    </div>
+
+    <audio id="audio-idealizacion" src="Idealization.mp3" preload="auto"></audio>
+
+    <script>
+        function activarIdealizacion() {
+            document.title = "??/";
+
+            var audio = document.getElementById("audio-idealizacion");
+            audio.currentTime = 0;
+
+            var promesaAudio = audio.play();
+            if (promesaAudio !== undefined) {
+                promesaAudio.catch(function(error) {
+                    console.error("Error al reproducir Idealization.mp3:", error);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

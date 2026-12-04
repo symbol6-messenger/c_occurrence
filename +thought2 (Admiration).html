@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>+thought2 (Admiration)</title>
+    <style>
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 35px 40px 100px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 55px;
+        }
+
+        /* Cada fila mantiene el intercambio sin que los bloques se encimen */
+        .fila-dialogo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 85px;
+        }
+
+        .columna-personaje {
+            width: 43%;
+            box-sizing: border-box;
+        }
+
+        .columna-derecha {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .cara-video {
+            width: 140px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .texto-dialogo {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.55;
+            color: #ffffff;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>memory</h1>
+
+    <!-- 1. SIX (SOLO - talk.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Just thinking of her... makes me feel things...</p>
+        </div>
+    </div>
+
+    <!-- 2. SIX (SOLO - talk.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">She's so beautiful, cute... What else could I say?</p>
+        </div>
+    </div>
+
+    <!-- 3. SIX (SOLO - talk.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Her intelligence, her way of thinking... What is this? I... I don't know how I feel for you!</p>
+        </div>
+    </div>
+
+    <!-- 4. MINDFUL APARECE POR PRIMERA VEZ (laugh_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="laugh_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo"></p>
+        </div>
+    </div>
+
+    <!-- 5. SIX RESPONDE (annoyed.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="annoyed.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Great... where the hell did you appear from now...</p>
+        </div>
+    </div>
+
+    <!-- 6. MINDFUL RESPONDE (tease_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="tease_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Actual idiot, you forget I hear and see everything you do... I find really interesting what you were thinking about...</p>
+        </div>
+    </div>
+
+    <!-- 7. SIX RESPONDE DE NUEVO (annoyed.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="annoyed.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">It's nothing... okay...? Just forget this happened...</p>
+        </div>
+    </div>
+
+    <!-- 8. MINDFUL CONTINÚA (talk_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Well then... Now I gotta ask you... Don't you think this is getting bad?</p>
+        </div>
+    </div>
+
+    <!-- INTERCAMBIO 1 (talk.mp4 / talk_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">What do you mean?</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Like you're thinking way more of her than usual...</p>
+        </div>
+    </div>
+
+    <!-- INTERCAMBIO 2 (talk.mp4 / talk_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I guess it's normal but it was never this much for me...</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">I have a suggestion... Could you perhaps, talk about it with her?</p>
+        </div>
+    </div>
+
+    <!-- INTERCAMBIO 3 (talk.mp4 / talk_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">That's, funny.</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Do it! Before it kills you inside... Try to tell her, so you save your sanity!</p>
+        </div>
+    </div>
+
+    <!-- INTERCAMBIO 4 (talk.mp4 / talk_6.mp4) -->
+    <div class="fila-dialogo">
+        <div class="columna-personaje">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="talk.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">Maybe...</p>
+        </div>
+
+        <div class="columna-personaje columna-derecha">
+            <video class="cara-video" autoplay loop muted playsinline>
+                <source src="memory_6.mp4" type="video/mp4">
+            </video>
+            <p class="texto-dialogo">12/</p>
+        </div>
+    </div>
+</body>
+</html>

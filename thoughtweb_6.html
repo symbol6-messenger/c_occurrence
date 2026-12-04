@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>thoughtweb_6</title>
+    <style>
+        html, body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            background-image: url("fondo.png");
+            background-repeat: repeat;
+            background-size: auto;
+            background-position: top left;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal de la red de pensamientos */
+        .red-pensamientos {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Símbolo central clickeable */
+        .simbolo-central {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg) scale(1);
+            width: min(36vw, 320px);
+            height: auto;
+            cursor: pointer;
+            z-index: 10;
+            transform-origin: center center;
+        }
+
+        /* Estado final a los 0:10: más pequeño y quieto */
+        .simbolo-final {
+            transform: translate(-50%, -50%) rotate(0deg) scale(0.55) !important;
+            opacity: 1 !important;
+            pointer-events: none;
+        }
+
+        /* Cuadro simple para ingresar la llave */
+        .input-llave {
+            position: absolute;
+            top: calc(50% + min(22vw, 195px));
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            z-index: 15;
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 6px 10px;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            width: 245px;
+            outline: none;
+        }
+
+        .input-llave.visible {
+            display: block;
+        }
+
+        .input-llave:focus {
+            border-color: #ffffff;
+        }
+
+        /* Esferas de pensamiento (izquierda y derecha) */
+        .esfera {
+            position: absolute;
+            width: min(13vw, 120px);
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease, filter 0.2s ease;
+            z-index: 5;
+        }
+
+        .esfera:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        /* 3 pensamientos negativos a la izquierda */
+        .neg-1 { top: 20%; left: 22%; }
+        .neg-2 { top: 52%; left: 13%; }
+        .neg-3 { top: 82%; left: 27%; }
+
+        /* 3 pensamientos positivos a la derecha */
+        .pos-1 { top: 20%; left: 78%; }
+        .pos-2 { top: 52%; left: 87%; }
+        .pos-3 { top: 82%; left: 73%; }
+
+        /* Capa negra instantánea para parpadeo y apagón */
+        .capa-colapso {
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        @keyframes parpadeoInstantaneo {
+            0%   { opacity: 0; }
+            49%  { opacity: 0; }
+            50%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .parpadeando {
+            animation: parpadeoInstantaneo 0.24s steps(1, end) infinite;
+        }
+
+        .negro-total {
+            animation: none !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Capa negra debajo de symbol6 (z-index: 8) y encima del fondo y esferas (z-index: 5) -->
+    <div id="capa-colapso" class="capa-colapso"></div>
+
+    <div class="red-pensamientos">
+        <img
+            id="simbolo-central"
+            src="symbol6.png"
+            alt="symbol6"
+            class="simbolo-central"
+            onclick="mostrarCajaLlave()"
+        >
+
+        <!-- Cuadro simple para ingresar la llave -->
+        <input
+            type="text"
+            id="input-llave"
+            class="input-llave"
+            placeholder="..."
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <!-- LADO IZQUIERDO: 3 PENSAMIENTOS NEGATIVOS -->
+        <video
+            class="esfera neg-1"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '-thought1 (...).html')"
+        >
+            <source src="negative_thought.mp4" type="video/mp4">
+        </video>
+
+        <video
+            class="esfera neg-2"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '-thought2 (confrontation).html')"
+        >
+            <source src="negative_thought.mp4" type="video/mp4">
+        </video>
+
+        <video
+            class="esfera neg-3"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '-thought3 (reason).html')"
+        >
+            <source src="negative_thought.mp4" type="video/mp4">
+        </video>
+
+        <!-- LADO DERECHO: 3 PENSAMIENTOS POSITIVOS -->
+        <video
+            class="esfera pos-1"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '+thought1 (poem).html')"
+        >
+            <source src="thought.mp4" type="video/mp4">
+        </video>
+
+        <video
+            class="esfera pos-2"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '+thought2 (Admiration).html')"
+        >
+            <source src="thought.mp4" type="video/mp4">
+        </video>
+
+        <video
+            class="esfera pos-3"
+            autoplay
+            loop
+            muted
+            playsinline
+            onclick="interactuarEsfera(this, '+thought3 (c_plan).html')"
+        >
+            <source src="thought.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Ambiente de fondo en bucle -->
+    <audio id="musica-ambiente" autoplay loop preload="auto">
+        <source src="innerconflict.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Efecto de sonido al tocar cada esfera -->
+    <audio id="sonido-esfera" preload="auto">
+        <source src="Sound effect_6.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Audio final al ingresar la llave correcta -->
+    <audio id="audio-myreality" preload="auto">
+        <source src="myreality.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var musicaAmbiente = document.getElementById('musica-ambiente');
+        var secuenciaIniciada = false;
+        var apagadoActivadoEn8 = false;
+        var reaparicionActivadaEn10 = false;
+        var animacionGiroId = null;
+        var ultimoTiempoCuadro = null;
+        var anguloActual = 0;
+
+        function iniciarAmbienteSiBloqueado() {
+            if (!secuenciaIniciada && musicaAmbiente && musicaAmbiente.paused) {
+                var promesa = musicaAmbiente.play();
+                if (promesa !== undefined) {
+                    promesa.catch(function() {});
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', iniciarAmbienteSiBloqueado);
+        document.addEventListener('click', iniciarAmbienteSiBloqueado, { once: true });
+
+        function interactuarEsfera(elementoVideo, paginaDestino) {
+            if (secuenciaIniciada) return;
+
+            var audio = document.getElementById('sonido-esfera');
+
+            if (!elementoVideo.dataset.clickeado) {
+                elementoVideo.dataset.clickeado = "true";
+                elementoVideo.style.filter = "brightness(1.6)";
+                audio.currentTime = 0;
+
+                var promesaAudio = audio.play();
+                if (promesaAudio !== undefined) {
+                    promesaAudio.catch(function(error) {
+                        console.log("No se pudo reproducir el sonido:", error);
+                    });
+                }
+            } else {
+                if (paginaDestino && paginaDestino.trim() !== "") {
+                    window.location.href = paginaDestino;
+                }
+            }
+        }
+
+        function mostrarCajaLlave() {
+            if (secuenciaIniciada) return;
+
+            var input = document.getElementById('input-llave');
+            input.classList.toggle('visible');
+
+            if (input.classList.contains('visible')) {
+                input.focus();
+            }
+        }
+
+        document.getElementById('input-llave').addEventListener('keydown', function(evento) {
+            if (evento.key === 'Enter') {
+                verificarLlave();
+            }
+        });
+
+        function verificarLlave() {
+            if (secuenciaIniciada) return;
+
+            var valor = document.getElementById('input-llave').value.trim();
+            if (valor === "c_occurrence_date_??/12/2026") {
+                iniciarColapso();
+            }
+        }
+
+        function iniciarColapso() {
+            secuenciaIniciada = true;
+
+            if (musicaAmbiente) {
+                musicaAmbiente.pause();
+                musicaAmbiente.currentTime = 0;
+            }
+
+            var input = document.getElementById('input-llave');
+            input.classList.remove('visible');
+
+            var esferas = document.querySelectorAll('.esfera');
+            esferas.forEach(function(esfera) {
+                esfera.style.pointerEvents = 'none';
+                esfera.style.display = 'none';
+            });
+
+            var simbolo = document.getElementById('simbolo-central');
+            var capaColapso = document.getElementById('capa-colapso');
+            var audioReality = document.getElementById('audio-myreality');
+
+            simbolo.style.pointerEvents = 'none';
+            capaColapso.classList.add('parpadeando');
+
+            anguloActual = 0;
+            ultimoTiempoCuadro = null;
+            var tiempoInicioReal = performance.now();
+
+            function obtenerTiempoAudio() {
+                if (audioReality && !audioReality.paused && audioReality.currentTime > 0) {
+                    return audioReality.currentTime;
+                }
+                return (performance.now() - tiempoInicioReal) / 1000;
+            }
+
+            function desaparecerTodoEn8() {
+                if (apagadoActivadoEn8) return;
+                apagadoActivadoEn8 = true;
+
+                capaColapso.classList.remove('parpadeando');
+                capaColapso.classList.add('negro-total');
+                document.body.style.backgroundImage = 'none';
+                document.body.style.backgroundColor = '#000000';
+                simbolo.style.opacity = '0';
+            }
+
+            function reaparecerSimboloEn10() {
+                if (reaparicionActivadaEn10) return;
+                reaparicionActivadaEn10 = true;
+
+                if (animacionGiroId !== null) {
+                    cancelAnimationFrame(animacionGiroId);
+                    animacionGiroId = null;
+                }
+
+                desaparecerTodoEn8();
+                simbolo.classList.add('simbolo-final');
+
+                setTimeout(function() {
+                    window.location.href = 'truth_6.html';
+                }, 6000);
+            }
+
+            function actualizarEscena(ahora) {
+                if (ultimoTiempoCuadro === null) {
+                    ultimoTiempoCuadro = ahora;
+                }
+                var deltaSegundos = (ahora - ultimoTiempoCuadro) / 1000;
+                ultimoTiempoCuadro = ahora;
+
+                var t = obtenerTiempoAudio();
+
+                if (t < 8) {
+                    // Acelera gradualmente hasta los 0:08
+                    var progreso = Math.max(0, Math.min(1, t / 8));
+                    var velocidadDegPorSeg = 90 + (1260 * Math.pow(progreso, 1.7));
+
+                    anguloActual = (anguloActual + velocidadDegPorSeg * deltaSegundos) % 360;
+                    simbolo.style.opacity = '1';
+                    simbolo.style.transform = 'translate(-50%, -50%) rotate(' + anguloActual + 'deg) scale(1)';
+                } else if (t >= 8 && t < 10) {
+                    // En 0:08 desaparece todo (fondo negro total y symbol6 oculto)
+                    desaparecerTodoEn8();
+                } else {
+                    // En 0:10 reaparece symbol6 pequeño y quieto
+                    reaparecerSimboloEn10();
+                    return;
+                }
+
+                animacionGiroId = requestAnimationFrame(actualizarEscena);
+            }
+
+            audioReality.currentTime = 0;
+            animacionGiroId = requestAnimationFrame(actualizarEscena);
+
+            var promesaReality = audioReality.play();
+            if (promesaReality !== undefined) {
+                promesaReality.catch(function(error) {
+                    console.log("Error al reproducir myreality.mp3:", error);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

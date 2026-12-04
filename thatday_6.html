@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>demonstration_6</title>
+    <style>
+        html {
+            min-height: 550vh;
+        }
+
+        body {
+            position: relative;
+            min-height: 550vh;
+            margin: 0;
+            padding: 50px 40px 120px 40px;
+            box-sizing: border-box;
+
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        .contenedor-thatday {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 45px;
+        }
+
+        .gran-texto-blanco {
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 300;
+            line-height: 1.55;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 120px;
+        }
+
+        /* Empuja el video hacia la parte baja de la página de 550vh */
+        .zona-video-final {
+            margin-top: 320vh;
+            text-align: center;
+        }
+
+        .video-thatday {
+            width: min(85vw, 720px);
+            height: auto;
+            display: inline-block;
+            background-color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-thatday">
+        <h1>demonstration_6</h1>
+
+        <div class="gran-texto-blanco">
+            <p>I've only told some people about this strange, intense, feeling. Yet, i've never told anyone how much I love her without even knowing her. Maybe that's not love but..</p>
+            <p>I just, don't know how it happened. Okay?</p>
+            <p>But as a way of expressing myself, I made this. Kinda weird I know. But it's the only thing that made me feel a little better.</p>
+            <p>That's it, but now. I have a demonstration of what I feel, and what could happen that day.</p>
+            <p>My life really is sad, isn't it...?</p>
+            <p>I miss when I was free.</p>
+            <p>But, there's hope. Whatever happens, i'll grow wings...</p>
+            <p>will i grow wings... the day i give my words to her?</p>
+   </div>
+
+        <div class="zona-video-final">
+            <video class="video-thatday" controls playsinline preload="metadata">
+                <source src="thatday (original).mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</body>
+</html>
